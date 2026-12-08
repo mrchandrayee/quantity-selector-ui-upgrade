@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Basic and premium quantity selector UI with increment and decrement controls.">
+<title>Quantity Selector UI Upgrade</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1>QUANTITY SELECTOR<br>UI UPGRADE</h1>
+    <p>HTML | CSS | JS</p>
+  </header>
+
+  <section class="quantity-section basic-section">
+    <h2>Basic Quantity UI</h2>
+    <div class="basic-quantity" aria-label="Basic quantity selector">
+      <button type="button" id="basic-minus" aria-label="Decrease basic quantity">−</button>
+      <output id="basic-count" aria-live="polite">1</output>
+      <button type="button" id="basic-plus" aria-label="Increase basic quantity">+</button>
+    </div>
+    <p class="limit-message" id="basic-message" aria-live="polite"></p>
+  </section>
+
+  <section class="quantity-section premium-section">
+    <h2>Premium Quantity UI</h2>
+    <div class="quantity-card" aria-label="Premium quantity selector">
+      <button class="qty-btn minus" type="button" id="minus" aria-label="Decrease quantity">
+        <span aria-hidden="true">−</span>
+      </button>
+      <div class="quantity-content"><output class="count" id="count" aria-live="polite">01</output></div>
+      <button class="qty-btn plus" type="button" id="plus" aria-label="Increase quantity">
+        <span aria-hidden="true">+</span>
+      </button>
+    </div>
+    <p class="limit-message premium-message" id="premium-message" aria-live="polite"></p>
+  </section>
+
+  <section class="code-panels" aria-label="HTML CSS and JavaScript source previews">
+    <article class="code-panel">
+      <header><span class="dots"><i></i><i></i><i></i></span><b>HTML</b></header>
+      <pre><code>&lt;div class="quantity-card"&gt;
+  &lt;button class="qty-btn minus" id="minus"&gt;
+    &lt;span&gt;−&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;div class="quantity-content"&gt;
+    &lt;span class="count" id="count"&gt;01&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;button class="qty-btn plus" id="plus"&gt;
+    &lt;span&gt;+&lt;/span&gt;
+  &lt;/button&gt;
+&lt;/div&gt;</code></pre>
+    </article>
+    <article class="code-panel">
+      <header><span class="dots"><i></i><i></i><i></i></span><b>CSS</b></header>
+      <pre><code>.quantity-card {
+  background-image: linear-gradient(#fff,#fff),
+    linear-gradient(90deg,var(--purple),var(--blue));
+  box-shadow:
+    0 30px 60px rgba(115,120,255,.18),
+    0 10px 25px rgba(139,61,255,.18);
+}
+.qty-btn {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  cursor: pointer;
+  border-radius: 50%;
+  background: linear-gradient(145deg,#fff,#eef3ff);
+  color: var(--text);
+  box-shadow: inset 4px 4px 10px #fff,
+    inset -6px -6px 12px #dce5ff,
+    0 12px 25px rgba(94,120,255,.18);
+}</code></pre>
+    </article>
+    <article class="code-panel">
+      <header><span class="dots"><i></i><i></i><i></i></span><b>CSS · BUTTON STATES</b></header>
+      <pre><code>.qty-btn.minus span { color: var(--purple); }
+.qty-btn.plus span { color: var(--blue); }
+.qty-btn:active {
+  transform: scale(.94);
+  box-shadow: inset 3px 3px 8px #dce3f4;
+}
+.count {
+  font-size: clamp(2rem,7vw,3.4rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}</code></pre>
+    </article>
+    <article class="code-panel">
+      <header><span class="dots"><i></i><i></i><i></i></span><b>JAVASCRIPT</b></header>
+      <pre><code>const count = document.getElementById('count');
+let qty = 1;
+const update = () =&gt; {
+  count.textContent = String(qty).padStart(2,'0');
+};
+plus.onclick = () =&gt; {
+  qty++;
+  update();
+};
+minus.onclick = () =&gt; {
+  if (qty &gt; 1) {
+    qty--;
+    update();
+  }
+};</code></pre>
+    </article>
+  </section>
+  <footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
